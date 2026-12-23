@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#65000d">
+<title>A Little Question ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #65000d;
+    color: white;
+    font-family: 'VT323', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    color: #ff718d;
+    font-size: 25px;
+    animation: float 6s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: #ffb6c5;
+    border: 6px solid #300008;
+    box-shadow: 8px 8px 0 #250006;
+    padding: 20px;
+    text-align: center;
+    color: #65000d;
+}
+
+.top {
+    background: #a50020;
+    color: white;
+    padding: 15px;
+    margin: -20px -20px 20px;
+    font-family: 'Press Start 2P';
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.pixel {
+    font-size: 65px;
+    margin: 15px 0;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-8px); }
+}
+
+h1 {
+    font-family: 'Press Start 2P';
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+p {
+    font-size: 25px;
+    line-height: 1.25;
+}
+
+button {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 13px;
+    background: #a50020;
+    color: white;
+    border: 3px solid #48000d;
+    box-shadow: 4px 4px 0 #48000d;
+    font-family: 'VT323';
+    font-size: 23px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: translate(3px,3px);
+    box-shadow: 1px 1px 0 #48000d;
+}
+
+button:hover { background: #d9274b; }
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.progress {
+    height: 12px;
+    background: #7e1830;
+    margin: 15px 0;
+}
+
+.bar {
+    height: 100%;
+    width: 0%;
+    background: white;
+    transition: .4s;
+}
+
+.screen { display: none; }
+
+.screen.active {
+    display: block;
+    animation: appear .5s;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+    font-size: 18px;
+}
+
+#sendStatus {
+    font-size: 22px;
+    min-height: 25px;
+}
+
+.footer {
+    font-size: 16px;
+    margin-top: 20px;
+    opacity: .7;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for (let i = 0; i < 18; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "♥";
+    h.style.left = Math.random() * 100 + "%";
+    h.style.animationDelay = Math.random() * 6 + "s";
+    h.style.animationDuration = (4 + Math.random() * 5) + "s";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="container">
+
+<div class="top">
+    ♥ PLAYER 1: Jewel ♥
+</div>
+
+<div class="progress">
+    <div class="bar" id="bar"></div>
+</div>
+
+<!-- INTRO -->
+<section class="screen active" id="s0">
+    <div class="pixel">💌</div>
+    <h1>HII!, JEWELL!</h1>
+    <p>
+        bibigyan kita ng isang sakong suntok pag perfect♥
+    </p>
+    <p>Are You Ready?</p>
+    <button onclick="next(1)">START GAME ♥</button>
+    <p class="small">PRESS START TO CONTINUE</p>
+</section>
+
+<!-- QUESTION 1 -->
+<section class="screen" id="s1">
+    <div class="pixel">🎮</div>
+    <h1>LEVEL 01</h1>
+    <p>What is my nickname?</p>
+    <button onclick="answer(this,true)">Burn</button>
+    <button onclick="answer(this,false)">Baby</button>
+    <button onclick="answer(this,false)">Bunny</button>
+</section>
+
+<!-- QUESTION 2 -->
+<section class="screen" id="s2">
+    <div class="pixel">🎵</div>
+    <h1>LEVEL 02</h1>
+    <p>What's my favorite color?</p>
+    <button onclick="answer(this,false)">Red</button>
+    <button onclick="answer(this,true)">Blue</button>
+    <button onclick="answer(this,true)">Black</button>
+</section>
+
+<!-- QUESTION 3 -->
+<section class="screen" id="s3">
+    <div class="pixel">⭐</div>
+    <h1>LEVEL 03</h1>
+    <p>How would you describe my personality?</p>
+    <button onclick="answer(this,true)">Extrovert</button>
+    <button onclick="answer(this,false)">Introvert</button>
+    <button onclick="answer(this,false)">Ambivert</button>
+</section>
+
+<!-- QUESTION 4 -->
+<section class="screen" id="s4">
+    <div class="pixel">🎧</div>
+    <h1>LEVEL 04</h1>
+    <p>What are my hobbies?</p>
+    <button onclick="answer(this,false)">Cooking and dancing</button>
+    <button onclick="answer(this,true)">Music and gaming</button>
+    <button onclick="answer(this,false)">Reading and swimming</button>
+</section>
+
+<!-- QUESTION 5 -->
+<section class="screen" id="s5">
+    <div class="pixel">📱</div>
+    <h1>LEVEL 05</h1>
+    <p>What's my favorite thing?</p>
+    <button onclick="answer(this,false)">Computer</button>
+    <button onclick="answer(this,false)">Television</button>
+    <button onclick="answer(this,true)">Phone</button>
+</section>
+
+<!-- SCORE -->
+<section class="screen" id="s6">
+    <div class="pixel">🏆</div>
+    <h1>GAME COMPLETE!</h1>
+    <p>Your final score is:</p>
+    <h1 id="score">0/5</h1>
+    <p>
+        Thank you for playing my little game.
+        But actually, there's something
+        I've been wanting to tell you.
+    </p>
+    <button onclick="next(7)">OPEN THE MESSAGE ♥</button>
+</section>
+
+<!-- MESSAGE -->
+<section class="screen" id="s7">
+    <div class="pixel">💗</div>
+    <h1>ONE LAST THING...</h1>
+    <p>
+        I don't know how to explain it,
+        but I genuinely enjoy talking to you.
+    </p>
+    <p>
+        Getting to know you has become
+        one of my favorite things.
+    </p>
+    <p>
+        And I was hoping that maybe
+        we could take things a little further.
+    </p>
+    <button onclick="next(8)">CONTINUE ♥</button>
+</section>
+
+<!-- CONFESSION -->
+<section class="screen" id="s8">
+    <div class="pixel">💌</div>
+    <h1>MY QUESTION IS...</h1>
+
+    <p style="font-size:28px;">
+        HELLO JEWEL, CAN I COURT YOU? ❤️
+    </p>
+
+    <p>
+        I want to get to know you better,
+        make you smile, and show you
+        my sincere intentions.
+    </p>
+
+    <p class="small">
+        No pressure. I'll respect your answer.
+    </p>
+
+    <button id="yesBtn" onclick="sendAnswer('YES')">
+        YES, YOU CAN! ❤️
+    </button>
+
+    <button id="timeBtn" onclick="sendAnswer('I NEED SOME TIME')">
+        I NEED SOME TIME
+    </button>
+
+    <p id="sendStatus"></p>
+</section>
+
+<!-- YES RESPONSE -->
+<section class="screen" id="s9">
+    <div class="pixel">❤️</div>
+    <h1>NEW CHAPTER UNLOCKED!</h1>
+    <p>
+        Thank you for giving me a chance.
+        I'll do my best to make this
+        journey worth it.
+    </p>
+    <p>Let's take things slowly. ♥</p>
+    <h1>THANK YOU JEWEL, ILOVEYOUU!</h1>
+</section>
+
+<!-- NEED TIME RESPONSE -->
+<section class="screen" id="s10">
+    <div class="pixel">🌷</div>
+    <h1>THAT'S OKAY!</h1>
+    <p>
+        Take all the time you need.
+        I don't want you to feel pressured.
+    </p>
+    <p>
+        Thank you for hearing me out.
+        Your feelings matter too. ❤️
+    </p>
+    <h1>NO PRESSURE!</h1>
+</section>
+
+<div class="footer">
+    KERWIN NOJA X JUSTINE CONNECTION ♥
+</div>
+
+</div>
+
+<!-- NETLIFY FORM DETECTION -->
+<form name="courtship-response"
+      method="POST"
+      data-netlify="true"
+      hidden>
+
+    <input type="hidden"
+           name="form-name"
+           value="courtship-response">
+
+    <input type="text" name="answer">
+    <input type="text" name="submitted_at">
+
+</form>
+
+<script>
+
+let current = 0;
+let points = 0;
+let sending = false;
+
+function next(n) {
+
+    document.getElementById("s" + current)
+        .classList.remove("active");
+
+    current = n;
+
+    document.getElementById("s" + current)
+        .classList.add("active");
+
+    let progress = Math.min((current / 8) * 100, 100);
+
+    document.getElementById("bar").style.width =
+        progress + "%";
+
+    if (current === 6) {
+        document.getElementById("score").innerText =
+            points + "/5";
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function answer(btn, correct) {
+
+    if (btn.parentElement.dataset.answered === "true") {
+        return;
+    }
+
+    btn.parentElement.dataset.answered = "true";
+
+    if (correct) {
+        points++;
+        btn.innerText = "✓ CORRECT!";
+        btn.style.background = "#287a43";
+    } else {
+        btn.innerText = "✗ NICE TRY!";
+        btn.style.background = "#6e2434";
+    }
+
+    let buttons = btn.parentElement.querySelectorAll("button");
+
+    buttons.forEach(b => b.disabled = true);
+
+    setTimeout(() => {
+
+        next(current + 1);
+
+        buttons.forEach(b => {
+            b.disabled = false;
+            b.style.background = "#a50020";
+        });
+
+        btn.parentElement.dataset.answered = "false";
+
+    }, 900);
+}
+
+async function sendAnswer(answer) {
+
+    if (sending) return;
+
+    const status = document.getElementById("sendStatus");
+    const yesBtn = document.getElementById("yesBtn");
+    const timeBtn = document.getElementById("timeBtn");
+
+    sending = true;
+
+    yesBtn.disabled = true;
+    timeBtn.disabled = true;
+
+    status.innerText = "Sending your answer... ❤️";
+
+    const submittedAt = new Intl.DateTimeFormat("en-PH", {
+        dateStyle: "full",
+        timeStyle: "long",
+        timeZone: "Asia/Manila"
+    }).format(new Date());
+
+    const data = new URLSearchParams();
+
+    data.append("form-name", "courtship-response");
+    data.append("answer", answer);
+    data.append("submitted_at", submittedAt);
+
+    try {
+
+        const response = await fetch("/", {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                "application/x-www-form-urlencoded"
+            },
+            body: data.toString()
+        });
+
+        if (!response.ok) {
+            throw new Error("Submission failed");
+        }
+
+        status.innerText = "Your answer was sent! ❤️";
+
+        setTimeout(() => {
+            next(answer === "YES" ? 9 : 10);
+        }, 1200);
+
+    } catch (error) {
+
+        status.innerText =
+            "Unable to send. Please check your internet and try again.";
+
+        sending = false;
+        yesBtn.disabled = false;
+        timeBtn.disabled = false;
+    }
+}
+
+</script>
+
+</body>
+</html>
